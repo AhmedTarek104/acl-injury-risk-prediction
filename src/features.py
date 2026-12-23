@@ -162,7 +162,7 @@ def add_forward_injury_labels(df: pd.DataFrame) -> pd.DataFrame:
     Corrected after the thesis. The submitted notebook used
     shift(-1).rolling(7).max(), which looks backwards: it marks the day before an
     injury, the injury day and the five days after it. The scores in the report
-    come from that version and have not been rerun with this one.
+    come from that version. See README.md for the rerun with this one.
 
     Args:
         df: Panel DataFrame sorted by (player_id, date), one row per player and day.
