@@ -1,0 +1,72 @@
+{
+  "report_rows": 162,
+  "report_days": 156,
+  "players_with_reports": 15,
+  "separate_injuries_by_rule": {
+    "within 7 days": {
+      "all": 40,
+      "2020": 31,
+      "2021": 9
+    },
+    "within 14 days": {
+      "all": 29,
+      "2020": 21,
+      "2021": 8
+    },
+    "within 28 days": {
+      "all": 27,
+      "2020": 19,
+      "2021": 8
+    },
+    "within 14 days, same body part": {
+      "all": 33,
+      "2020": 25,
+      "2021": 8
+    }
+  },
+  "injuries_reported_more_than_once": 15,
+  "thesis_test_period": {
+    "from": "2021-08-07",
+    "separate_injuries": 5
+  },
+  "days": {
+    "all": 36550,
+    "active": 23029,
+    "active_and_injured": 809
+  },
+  "training": {
+    "days": 8258,
+    "players": 38,
+    "marked_days": 78,
+    "marked_pct": 0.94,
+    "separate_injuries": 14,
+    "injured_players": 10
+  },
+  "test": {
+    "days": 13670,
+    "players": 50,
+    "marked_days": 56,
+    "marked_pct": 0.41,
+    "separate_injuries": 8,
+    "injured_players": 5
+  },
+  "wellness_report_pct_by_day_from_injury": {
+    "-28 to -15": 44.6,
+    "-14 to -8": 50.5,
+    "-7 to -1": 48.8,
+    "0 to 0": 93.1,
+    "1 to 7": 77.3,
+    "8 to 14": 80.3,
+    "15 to 28": 68.0
+  },
+  "wellness_report_pct_by_day_from_injury_active_days": {
+    "-28 to -15": 75.4,
+    "-14 to -8": 76.7,
+    "-7 to -1": 71.7,
+    "0 to 0": 93.1,
+    "1 to 7": 77.3,
+    "8 to 14": 80.3,
+    "15 to 28": 70.2
+  },
+  "wellness_report_pct_other_active_days": 73.8
+}

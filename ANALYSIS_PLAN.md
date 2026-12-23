@@ -83,4 +83,4 @@ One run on the test data. No new inputs, settings, splits or definitions after s
 
 ## Changes after this plan
 
-None so far.
+1. Leak check 1 compared all days around an injury with other active days, which is not like for like. The same shares are now also shown for active days only. Changed after the counts were seen and before any model was run.
