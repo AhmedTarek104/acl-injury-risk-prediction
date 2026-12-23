@@ -1,85 +1,70 @@
-# ACL Injury Risk Prediction — BSc Thesis
+# Injury risk in football: BSc thesis
 
-**The American University in Cairo | Department of Mathematics and Actuarial Science**
-**Supervisor: Dr. Noha Youssef | Spring 2026**
+Ahmed Tarek, The American University in Cairo, 2026. Supervised by Dr. Noha Youssef.
 
-## Overview
-A three-model machine learning framework for ACL injury risk assessment in professional football players, combining physiological workload monitoring and biomechanical movement analysis into a unified clinical risk score.
+> **Correction, December 2026.** The label for Model 1 was built the wrong way round, so its ROC AUC of 0.964 is **not** a forecast of future injuries. The notebook and report are kept as submitted. The label code in `src/features.py` is now corrected and tested, but the model has not been rerun.
 
-## The Problem
-ACL injuries are career-threatening — 9 to 12 months of rehabilitation, 20% re-injury rate within two years of return. Risk is multifactorial: it depends on training load, recovery state, movement quality, and injury history. No existing system combined both dimensions into one deployable score.
+## What it is
 
-## Framework Architecture
+A research prototype with three models. It is not a clinical tool.
 
-| Model | Data | Best Result | Role |
-|-------|------|-------------|------|
-| Model 1 — Workload Branch | SoccerMon (36,550 player-days, 50 players) | RF ROC-AUC 0.964, Walk-forward CV 0.973 | Predicts 7-day injury risk from physiological load signals |
-| Model 2 — Biomechanical Branch | SportsPose (261 clips, 24 subjects) | GB ROC-AUC 0.993, LOSO-CV 0.971 | Classifies movement risk from pose-derived joint features |
-| Model 3 — Fusion Meta-Learner | 5,000 simulated profiles | LR ROC-AUC 0.928, CV 0.929 | Combines both branch scores into unified clinical risk index |
+| Model | Data | Reported ROC AUC | What the score really shows |
+|---|---|---|---|
+| 1. Training load | SoccerMon: 50 players, 36,550 daily records | 0.964 | Mostly spots players who were just injured |
+| 2. Movement | SportsPose: 261 clips, 24 people | 0.993 | Learned the rule that made the label |
+| 3. Combined | 5,000 simulated athletes | 0.928 | Simulation only, built on models 1 and 2 |
 
-## Clinical Output
-Four-tier risk score mapped to recommended actions:
+**Where the data comes from:** [SoccerMon](https://zenodo.org/records/10033832) covers two elite women's football teams in Norway in 2020 and 2021. Nothing here has been tested on men, on other levels of play or in other countries.
 
-| Tier | Action |
-|------|--------|
-| LOW | Routine monitoring |
-| MODERATE | Increased attention and review |
-| ELEVATED | Targeted intervention |
-| CRITICAL | Full clinical assessment and load management |
+## What went wrong in Model 1
 
-## Key Technical Decisions
-- **Model 1:** Random Forest for best discrimination (ROC-AUC 0.964), Gradient Boosting for deployment (68% precision, only 14 false positives vs 93 for RF)
-- **Model 2:** Gradient Boosting achieved perfect recall (1.00) — identified all 15 high-risk biomechanical clips in test set
-- **Model 3:** Simulated late-fusion prototype (Models 1 and 2 trained on separate datasets); optimal fusion weight α=0.50 (equal weighting)
-- **Imbalance handling:** SMOTE applied within training folds only (66.9:1 imbalance in Model 1)
-- **Validation:** Walk-forward CV (temporal), LOSO-CV (subject generalization), bootstrap AUC significance testing
+Each day should be marked as high risk if an injury comes in the next 7 days. The notebook used `shift(-1).rolling(7).max()`, which looks backwards. For one injury it marks 7 days: the day before, the day itself and the 5 days after. **Six of the seven are on or after the injury.**
 
-## Feature Engineering
-- **Model 1 (36 features):** Workload (ACWR, ATL, CTL28, strain, monotony), wellness (fatigue, stress, sleep, soreness, mood), missingness indicators, re-injury proximity (days_since_injury — strongest predictor)
-- **Model 2 (33 features):** Knee flexion (left/right), valgus displacement, trunk lean, hip symmetry, angular velocity, critical-frame landing mechanics
+One of the inputs is `days_since_injury`, so the model could read the answer almost directly. That is why this input carries nearly all the score (importance 0.460, next highest 0.006).
 
-## Stack
-Python · scikit-learn · Random Forest · Gradient Boosting · Logistic Regression · SMOTE (imbalanced-learn) · SHAP · Gradio · SoccerMon · SportsPose · pandas · NumPy · matplotlib
+`tests/test_labels.py` shows the size of the problem. It places injuries at random, so nothing can predict them, then scores `days_since_injury` alone:
 
-## Repository Structure
+| Label | ROC AUC (0.5 is a coin flip) |
+|---|---|
+| As submitted | about 0.93 |
+| Corrected | about 0.5 |
+
+The cross validation scores (0.979 and 0.973) and the 14 day result (0.984) use the same kind of label, so they are inflated too.
+
+## Why another study got 0.618
+
+[SoccerGuard](https://arxiv.org/abs/2411.08901) (Bartels and others, 2024) also used SoccerMon. Its best ROC AUC was 0.618, from a random forest that caught 1.4% of injuries at its normal threshold.
+
+| | SoccerGuard | This thesis |
+|---|---|---|
+| Label | Injury in the next 7 sessions | Meant to be the next 7 days, but mostly past days |
+| Inputs listed | Training load, wellness, GPS | Training load, wellness, days since last injury |
+| Injuries | 43 in 18 players, completed from medical staff reports | 156 daily injury reports |
+| Players | 37 | 50 |
+| Testing | Average of 45 random splits | One split by date, 35 high risk days in the test |
+
+The label error is the main reason for the gap. The other differences mean the two numbers would not match exactly even after a fix. The study does not say whether injury history was an input. A corrected Model 1 should be expected to land much closer to 0.6 than to 0.96.
+
+## Limits of Models 2 and 3
+
+- Model 2's label is a rule: knee flexion below 45 degrees, and knee valgus above the 60th percentile for that activity. Both measurements are also inputs, so 0.993 shows that the model learned the rule again. It does not show that it predicts ACL injury.
+- Model 3 uses simulated athletes, because I found no public dataset with both kinds of data for the same players.
+
+## Next steps
+
+1. Rerun Model 1 with the corrected label, with and without `days_since_injury`.
+2. Count reports of the same injury once, and predict first injuries separately from repeat ones.
+3. Retrain Model 2 without the two measurements that define its label.
+
+## Files
+
 ```
-acl-injury-risk-prediction/
-├── Thesis_II_Full_Model.ipynb    # Full three-model notebook
-├── ACL_Thesis_II_Full_Report.pdf # Complete thesis report
-├── README.md
-└── requirements.txt
-```
-
-## Results Summary
-
-**Model 1 — Workload Branch**
-```
-Random Forest:      ROC-AUC 0.964 | PR-AUC 0.852 | Walk-forward CV 0.973
-Gradient Boosting:  ROC-AUC 0.947 | PR-AUC 0.872 | Precision 0.68 (deployment model)
-```
-
-**Model 2 — Biomechanical Branch**
-```
-Gradient Boosting:  ROC-AUC 0.993 | PR-AUC 0.982 | Recall 1.00 | LOSO-CV 0.971
-```
-
-**Model 3 — Fusion Meta-Learner**
-```
-Logistic Regression: ROC-AUC 0.928 | PR-AUC 0.940 | CV 0.929 ± 0.008
+notebooks/   the full notebook, as submitted
+reports/     the thesis report, as submitted
+src/         the same steps as modules, with the corrected label
+tests/       label checks
 ```
 
-## Limitations
-- Model 1 predicts broad injury-risk windows, not confirmed ACL injuries specifically
-- Model 2 uses biomechanical risk labels, not observed ACL outcomes
-- Model 3 is a simulated prototype — paired multimodal athlete data not available
-- Gradio demo is decision-support only, not a clinical diagnostic tool
-
-## Future Work
-- Collect paired workload + biomechanical records for the same athletes
-- Validate Model 1 on external football workload datasets
-- Build live dashboard: daily risk score, tier, top features, recommended action
-- Prospective validation with sports medicine professionals
-
----
-*Built as BSc Thesis II — Mathematics and Actuarial Science, AUC 2026*
-*Supervised by Dr. Noha Youssef*
+```bash
+python -m unittest discover -s tests
+```

@@ -150,33 +150,32 @@ def add_days_since_injury(df: pd.DataFrame) -> pd.DataFrame:
     return df.groupby("player_id", group_keys=False).apply(_per_player)
 
 
+def _injury_within(injury: pd.Series, days: int) -> pd.Series:
+    """1 if any of the next `days` rows holds an injury. NaN if the window runs past the data."""
+    return injury[::-1].shift(1).rolling(days).max()[::-1]
+
+
 def add_forward_injury_labels(df: pd.DataFrame) -> pd.DataFrame:
     """
-    Add forward-looking injury labels for 7-day and 14-day windows.
+    Add injury labels for the next 7 and 14 days, not counting the day itself.
 
-    For each row, the label is 1 if any injury occurs in the next N days
-    (within the same player), 0 otherwise. Rows near the end of each
-    player's series that cannot form a full window are dropped.
+    Corrected after the thesis. The submitted notebook used
+    shift(-1).rolling(7).max(), which looks backwards: it marks the day before an
+    injury, the injury day and the five days after it. The scores in the report
+    come from that version and have not been rerun with this one.
 
     Args:
-        df: Panel DataFrame sorted by (player_id, date).
+        df: Panel DataFrame sorted by (player_id, date), one row per player and day.
 
     Returns:
-        DataFrame with injury_next_7d and injury_next_14d columns, NaN rows dropped.
+        DataFrame with injury_next_7d and injury_next_14d. The last 14 days of each
+        player are dropped because their future is unknown.
     """
     df = df.copy()
-    df["injury_next_7d"] = (
-        df.groupby("player_id")["injury"]
-          .transform(lambda x: x.shift(-1).rolling(7, min_periods=1).max())
-    )
-    df["injury_next_14d"] = (
-        df.groupby("player_id")["injury"]
-          .transform(lambda x: x.shift(-1).rolling(14, min_periods=1).max())
-    )
+    for days in (7, 14):
+        df[f"injury_next_{days}d"] = df.groupby("player_id")["injury"].transform(_injury_within, days)
     df = df.dropna(subset=["injury_next_7d", "injury_next_14d"])
-    df["injury_next_7d"]  = df["injury_next_7d"].astype(int)
-    df["injury_next_14d"] = df["injury_next_14d"].astype(int)
-    return df
+    return df.astype({"injury_next_7d": int, "injury_next_14d": int})
 
 
 def fill_rolling_nans(df: pd.DataFrame) -> pd.DataFrame:
