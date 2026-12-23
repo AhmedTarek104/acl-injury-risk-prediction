@@ -7,3 +7,6 @@ dist/
 build/
 .env
 venv/
+
+# Raw data is never committed. See data/README.md
+data/raw/
