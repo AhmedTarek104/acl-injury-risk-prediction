@@ -1,0 +1,418 @@
+{
+  "results": [
+    {
+      "test": "Same players",
+      "model": "None",
+      "inputs": "Constant guess",
+      "roc_auc": 0.5,
+      "roc_auc_95": [
+        0.5,
+        0.5
+      ],
+      "precision": 0.0041,
+      "precision_95": [
+        0.001,
+        0.008
+      ],
+      "recall": 0.1,
+      "recall_95": [
+        0.1,
+        0.1
+      ],
+      "injuries_caught": 0.522,
+      "injuries": 8
+    },
+    {
+      "test": "Same players",
+      "model": "Random forest",
+      "inputs": "Injury history",
+      "roc_auc": 0.48,
+      "roc_auc_95": [
+        0.448,
+        0.511
+      ],
+      "precision": 0.0047,
+      "precision_95": [
+        0.001,
+        0.01
+      ],
+      "recall": 0.115,
+      "recall_95": [
+        0.09,
+        0.143
+      ],
+      "injuries_caught": 0.55,
+      "injuries": 8
+    },
+    {
+      "test": "Unseen players",
+      "model": "Random forest",
+      "inputs": "Injury history",
+      "roc_auc": 0.491,
+      "roc_auc_95": [
+        0.315,
+        0.683
+      ],
+      "precision": 0.0025,
+      "precision_95": [
+        0.0,
+        0.009
+      ],
+      "recall": 0.061,
+      "recall_95": [
+        0.0,
+        0.278
+      ],
+      "injuries_caught": 0.124,
+      "injuries": 8
+    },
+    {
+      "test": "Same players",
+      "model": "Random forest",
+      "inputs": "Load and wellness",
+      "roc_auc": 0.611,
+      "roc_auc_95": [
+        0.368,
+        0.714
+      ],
+      "precision": 0.0022,
+      "precision_95": [
+        0.0,
+        0.004
+      ],
+      "recall": 0.054,
+      "recall_95": [
+        0.0,
+        0.095
+      ],
+      "injuries_caught": 0.25,
+      "injuries": 8
+    },
+    {
+      "test": "Unseen players",
+      "model": "Random forest",
+      "inputs": "Load and wellness",
+      "roc_auc": 0.598,
+      "roc_auc_95": [
+        0.369,
+        0.718
+      ],
+      "precision": 0.0015,
+      "precision_95": [
+        0.0,
+        0.004
+      ],
+      "recall": 0.036,
+      "recall_95": [
+        0.0,
+        0.095
+      ],
+      "injuries_caught": 0.25,
+      "injuries": 8
+    },
+    {
+      "test": "Same players",
+      "model": "Random forest",
+      "inputs": "Everything",
+      "roc_auc": 0.56,
+      "roc_auc_95": [
+        0.286,
+        0.677
+      ],
+      "precision": 0.0007,
+      "precision_95": [
+        0.0,
+        0.002
+      ],
+      "recall": 0.018,
+      "recall_95": [
+        0.0,
+        0.057
+      ],
+      "injuries_caught": 0.125,
+      "injuries": 8
+    },
+    {
+      "test": "Unseen players",
+      "model": "Random forest",
+      "inputs": "Everything",
+      "roc_auc": 0.583,
+      "roc_auc_95": [
+        0.356,
+        0.705
+      ],
+      "precision": 0.0015,
+      "precision_95": [
+        0.0,
+        0.004
+      ],
+      "recall": 0.036,
+      "recall_95": [
+        0.0,
+        0.107
+      ],
+      "injuries_caught": 0.25,
+      "injuries": 8
+    },
+    {
+      "test": "Same players",
+      "model": "Random forest",
+      "inputs": "Missing report flags",
+      "roc_auc": 0.421,
+      "roc_auc_95": [
+        0.203,
+        0.562
+      ],
+      "precision": 0.0032,
+      "precision_95": [
+        0.0,
+        0.007
+      ],
+      "recall": 0.078,
+      "recall_95": [
+        0.014,
+        0.117
+      ],
+      "injuries_caught": 0.407,
+      "injuries": 8
+    },
+    {
+      "test": "Unseen players",
+      "model": "Random forest",
+      "inputs": "Missing report flags",
+      "roc_auc": 0.461,
+      "roc_auc_95": [
+        0.33,
+        0.676
+      ],
+      "precision": 0.0,
+      "precision_95": [
+        0.0,
+        0.004
+      ],
+      "recall": 0.0,
+      "recall_95": [
+        0.0,
+        0.095
+      ],
+      "injuries_caught": 0.0,
+      "injuries": 8
+    },
+    {
+      "test": "Same players",
+      "model": "Logistic regression",
+      "inputs": "Injury history",
+      "roc_auc": 0.543,
+      "roc_auc_95": [
+        0.475,
+        0.616
+      ],
+      "precision": 0.0074,
+      "precision_95": [
+        0.001,
+        0.018
+      ],
+      "recall": 0.181,
+      "recall_95": [
+        0.053,
+        0.315
+      ],
+      "injuries_caught": 0.45,
+      "injuries": 8
+    },
+    {
+      "test": "Unseen players",
+      "model": "Logistic regression",
+      "inputs": "Injury history",
+      "roc_auc": 0.589,
+      "roc_auc_95": [
+        0.298,
+        0.803
+      ],
+      "precision": 0.0069,
+      "precision_95": [
+        0.0,
+        0.018
+      ],
+      "recall": 0.169,
+      "recall_95": [
+        0.0,
+        0.346
+      ],
+      "injuries_caught": 0.244,
+      "injuries": 8
+    },
+    {
+      "test": "Same players",
+      "model": "Logistic regression",
+      "inputs": "Load and wellness",
+      "roc_auc": 0.562,
+      "roc_auc_95": [
+        0.17,
+        0.746
+      ],
+      "precision": 0.0059,
+      "precision_95": [
+        0.0,
+        0.017
+      ],
+      "recall": 0.143,
+      "recall_95": [
+        0.0,
+        0.286
+      ],
+      "injuries_caught": 0.375,
+      "injuries": 8
+    },
+    {
+      "test": "Unseen players",
+      "model": "Logistic regression",
+      "inputs": "Load and wellness",
+      "roc_auc": 0.537,
+      "roc_auc_95": [
+        0.166,
+        0.726
+      ],
+      "precision": 0.0051,
+      "precision_95": [
+        0.0,
+        0.013
+      ],
+      "recall": 0.125,
+      "recall_95": [
+        0.0,
+        0.25
+      ],
+      "injuries_caught": 0.5,
+      "injuries": 8
+    },
+    {
+      "test": "Same players",
+      "model": "Logistic regression",
+      "inputs": "Everything",
+      "roc_auc": 0.497,
+      "roc_auc_95": [
+        0.128,
+        0.658
+      ],
+      "precision": 0.0059,
+      "precision_95": [
+        0.0,
+        0.017
+      ],
+      "recall": 0.143,
+      "recall_95": [
+        0.0,
+        0.286
+      ],
+      "injuries_caught": 0.25,
+      "injuries": 8
+    },
+    {
+      "test": "Unseen players",
+      "model": "Logistic regression",
+      "inputs": "Everything",
+      "roc_auc": 0.515,
+      "roc_auc_95": [
+        0.141,
+        0.682
+      ],
+      "precision": 0.0066,
+      "precision_95": [
+        0.0,
+        0.016
+      ],
+      "recall": 0.161,
+      "recall_95": [
+        0.0,
+        0.275
+      ],
+      "injuries_caught": 0.375,
+      "injuries": 8
+    },
+    {
+      "test": "Same players",
+      "model": "Logistic regression",
+      "inputs": "Missing report flags",
+      "roc_auc": 0.421,
+      "roc_auc_95": [
+        0.205,
+        0.562
+      ],
+      "precision": 0.0032,
+      "precision_95": [
+        0.0,
+        0.007
+      ],
+      "recall": 0.078,
+      "recall_95": [
+        0.014,
+        0.116
+      ],
+      "injuries_caught": 0.406,
+      "injuries": 8
+    },
+    {
+      "test": "Unseen players",
+      "model": "Logistic regression",
+      "inputs": "Missing report flags",
+      "roc_auc": 0.462,
+      "roc_auc_95": [
+        0.331,
+        0.676
+      ],
+      "precision": 0.0,
+      "precision_95": [
+        0.0,
+        0.004
+      ],
+      "recall": 0.0,
+      "recall_95": [
+        0.0,
+        0.095
+      ],
+      "injuries_caught": 0.0,
+      "injuries": 8
+    }
+  ],
+  "main_comparison": {
+    "Same players, Random forest": {
+      "load_and_wellness_minus_history": 0.13,
+      "95": [
+        -0.137,
+        0.256
+      ]
+    },
+    "Same players, Logistic regression": {
+      "load_and_wellness_minus_history": 0.018,
+      "95": [
+        -0.324,
+        0.16
+      ]
+    },
+    "Unseen players, Random forest": {
+      "load_and_wellness_minus_history": 0.107,
+      "95": [
+        -0.225,
+        0.287
+      ]
+    },
+    "Unseen players, Logistic regression": {
+      "load_and_wellness_minus_history": -0.052,
+      "95": [
+        -0.446,
+        0.188
+      ]
+    }
+  },
+  "explaining_the_thesis_score": {
+    "thesis label": {
+      "roc_auc": 0.955,
+      "marked_days": 35
+    },
+    "label corrected, nothing else": {
+      "roc_auc": 0.509,
+      "marked_days": 35
+    }
+  }
+}
